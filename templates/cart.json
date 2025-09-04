@@ -1,0 +1,76 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "cart-items": {
+      "type": "main-cart-items",
+      "settings": {
+        "heading_tag": "h1",
+        "padding_top": 44,
+        "padding_bottom": 0,
+        "padding_top_mobile": 36,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "cart-footer": {
+      "type": "main-cart-footer",
+      "blocks": {
+        "subtotal": {
+          "type": "subtotal",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "subtotal"
+      ],
+      "settings": {
+        "padding_top": 40,
+        "padding_bottom": 84,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 84
+      }
+    },
+    "cart-upsell": {
+      "type": "main-cart-upsell",
+      "settings": {
+        "heading_tag": "h2",
+        "number_of_columns_on_desktop": 4,
+        "show_quickview": true,
+        "show_highlighted_attributes": true,
+        "spacing": 28,
+        "padding_top": 64,
+        "padding_bottom": 16,
+        "spacing_mobile": 16,
+        "padding_top_mobile": 52,
+        "padding_bottom_mobile": 12
+      }
+    },
+    "cart_progress_bar_MPGMFi": {
+      "type": "cart-progress-bar",
+      "name": "Free Gift Progress Bar",
+      "settings": {
+        "enable_auto_add": true,
+        "tier2_replaces_tier1": false,
+        "threshold1": 799,
+        "gift_product_1": "cristello-skin-nourishing-bathing-bar-100g-moisturizing-soap-with-aloe-vera-shea-butter",
+        "gift1_value": 180,
+        "threshold2": 999,
+        "gift_product_2": "cristello-skin-radiance-sunscreen-gel-spf-50-pa-best-sunscreen-for-normal-to-oily-skin-50g",
+        "gift2_value": 699
+      }
+    }
+  },
+  "order": [
+    "cart-items",
+    "cart-footer",
+    "cart-upsell",
+    "cart_progress_bar_MPGMFi"
+  ]
+}

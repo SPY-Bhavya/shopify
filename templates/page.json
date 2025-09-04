@@ -1,0 +1,85 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "promotion_banner_RaVegq": {
+      "type": "promotion-banner",
+      "name": "t:sections.promotion-banner.name",
+      "settings": {
+        "heading": "Promotion Banner",
+        "image": "shopify://shop_images/download_ff8092f7-dc36-4626-902b-9adef4f903ea.webp",
+        "image_link": "",
+        "open_new_window": false,
+        "image_overlay_opacity": 0,
+        "content_position": "center",
+        "content_horizontal": 50,
+        "content_vertical": 50,
+        "position_content_mobile": "center",
+        "content_alignment": "center",
+        "show_hero": false,
+        "full_width": true,
+        "padding_full_width": false,
+        "rounded_corner_image": false,
+        "desktop_height": "natural",
+        "padding_top": 0,
+        "padding_bottom": 28,
+        "full_width_mobile": true,
+        "rounded_corner_image_mobile": false,
+        "mobile_height": "400px",
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 20
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "show_heading": true,
+        "heading_size": 200,
+        "heading_tag": "h3",
+        "show_breadcrumbs": true,
+        "show_breadcrumbs_border": false,
+        "full_width_breadcrumb": true,
+        "desktop_content_alignment": "text-center",
+        "mobile_content_alignment": "text-center",
+        "background_color_light": "#f2f2f2",
+        "text_color_light": "rgba(0,0,0,0)",
+        "textlink_color_light": "rgba(0,0,0,0)",
+        "background_color_dark": "#313131",
+        "text_color_dark": "rgba(0,0,0,0)",
+        "textlink_color_dark": "rgba(0,0,0,0)",
+        "max_container_page_width": 100,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20
+      }
+    },
+    "custom_liquid_xP4XJE": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.name",
+      "settings": {
+        "custom_liquid": "<div class=\"about-us-page\">\n  <div class=\"content-container\">\n    <header class=\"page-header\">\n      <h1 class=\"main-heading\">About Cristello</h1>\n      <h2 class=\"sub-heading\">Elevating Skincare with Trust, Science, and Nature</h2>\n    </header>\n    \n    <p class=\"intro-text\">Welcome to <strong>Cristello</strong>, where we redefine skincare through a harmonious blend of innovation and care. Our commitment is unwavering: to deliver <strong>safe, effective, and dermatologically tested skincare</strong> that unveils your skin's true radiance.</p>\n\n    <section class=\"brand-story\">\n      <h2>Our Journey: A Legacy of Trust and Innovation</h2>\n      <div class=\"section-content\">\n        <p>Cristello was born from a vision to revolutionize skincare. In a market saturated with products that often compromise skin health, we stand as a beacon of trust and innovation. Our mission is clear: to offer dermatologically tested, safe, and effective products that not only enhance your skin's appearance but nurture its long-term health.</p>\n        <img src=\"https://cdn.shopify.com/s/files/1/0919/1443/6913/files/DSC02377_1.jpg?v=1740404783\" alt=\"Cristello Brand Story\" class=\"section-image\">\n      </div>\n    </section>\n\n    <section class=\"founder-story\">\n      <h2>The Visionary Behind Cristello: </br>\n Dr. B.S. Chandrashekar</h2>\n      <div class=\"section-content reverse\">\n        <img src=\"https://cdn.shopify.com/s/files/1/0919/1443/6913/files/WCOCD-2017-gal-2.jpg?v=1740404834\" alt=\"Dr. B.S. Chandrashekar\" class=\"section-image founder-image\">\n        <div class=\"text-content\">\n          <p><strong>Dr. B.S. Chandrashekar</strong>, a renowned dermatologist and Chairman of Cutis Hospital, is the driving force behind Cristello. His expertise and passion for skin health are embedded in every product we offer.</p>\n          <p>Throughout his illustrious career, Dr. Chandrashekar encountered countless individuals suffering from the adverse effects of harsh skincare products. Their experiences fueled his determination to create a brand that prioritizes skin health without compromising on results.</p>\n          <p>Dr. Chandrashekar's philosophy is simple yet powerful: skincare should nurture and heal, not harm. This vision continues to guide Cristello, ensuring that you receive nothing but the best for your skin.</p>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"values\">\n      <h2>The Cristello Difference: Our Core Values</h2>\n      <div class=\"values-grid\">\n        <div class=\"value-item\">\n          <h3>Dermatologically Trusted</h3>\n          <p>Developed under expert dermatological guidance, ensuring the highest standards of skin care.</p>\n        </div>\n        <div class=\"value-item\">\n          <h3>Safe and Effective</h3>\n          <p>Free from harmful chemicals and rigorously tested to deliver real, visible results.</p>\n        </div>\n        <div class=\"value-item\">\n          <h3>Innovative Care</h3>\n          <p>Blending cutting-edge research with a commitment to gentle, nurturing skincare.</p>\n        </div>\n        <div class=\"value-item\">\n          <h3>Promoting Skin Health</h3>\n          <p>Focused on restoring and maintaining your skin's natural beauty and vitality.</p>\n        </div>\n      </div>\n    </section>\n\n   <section class=\"products\">\n    <h2>Our Product Philosophy</h2>\n    <p>Cristello's range is a testament to our commitment to excellence. Each product, from our brightening serums to nourishing moisturizers, is meticulously formulated to address specific skin concerns while promoting overall skin health.</p>\n    <a href=\"{{ collections.all.url }}\" class=\"cta-button\">Explore Our Products</a>\n  </section>\n\n    <section class=\"commitment\">\n      <h2>Our Commitment: The Perfect Blend of Science and Nature</h2>\n      <p>At Cristello, we harness the power of both scientific innovation and natural ingredients. Our formulations are a perfect blend of proven actives and skin-loving natural components, delivering visible results without compromising on safety.</p>\n    </section>\n\n    <section class=\"trust\">\n      <h2>The Cristello Promise</h2>\n      <p>Choosing Cristello means choosing a promise of excellence. With products developed by a leading dermatologist, rigorously tested, and free from harmful chemicals, we've earned the trust of thousands seeking safe, effective, and luxurious skincare.</p>\n    </section>\n  </div>\n</div>\n\n<style>\n:root {\n  --background-color: #F9F7F2;\n  --text-color: #2C2A29;\n  --primary-color: #6b7050;\n  --secondary-color: #e36975;\n  --accent-color: #8a9a5b;\n  --shadow-color: rgba(0, 0, 0, 0.1);\n}\n\nbody {\n  background-color: var(--background-color);\n  color: var(--text-color);\n  line-height: 1.8;\n  margin: 0;\n  padding: 0;\n}\n\n.about-us-page {\n  padding: 40px 20px;\n}\n\n.content-container {\n  max-width: 1200px;\n  margin: 0 auto;\n  background: #fff;\n  padding: 60px;\n  border-radius: 20px;\n  box-shadow: 0 10px 30px var(--shadow-color);\n}\n\n.page-header {\n  text-align: center;\n  margin-bottom: 60px;\n}\n\n.main-heading {\n  font-size: 48px;\n  color: var(--primary-color);\n  margin-bottom: 20px;\n  font-weight: 700;\n}\n\n.sub-heading {\n  font-size: 24px;\n  color: var(--secondary-color);\n  font-weight: 400;\n  max-width: 800px;\n  margin: 0 auto;\n}\n\n.intro-text {\n  text-align: center;\n  font-size: 20px;\n  margin-bottom: 60px;\n  max-width: 800px;\n  margin-left: auto;\n  margin-right: auto;\n}\n\nsection {\n  margin-bottom: 80px;\n}\n\nsection h2 {\n  font-size: 36px;\n  color: var(--primary-color);\n  margin-bottom: 30px;\n  font-weight: 700;\n}\n\n.section-content {\n  display: flex;\n  align-items: center;\n  gap: 40px;\n}\n.section-content , p {\nfont-size : 1rem;\n}\n\n.section-content.reverse {\n  flex-direction: row-reverse;\n}\n\n.section-image {\n  max-width: 40%;\n  border-radius: 20px;\n  box-shadow: 0 10px 20px var(--shadow-color);\n  transition: transform 0.3s ease;\n}\n\n.section-image:hover {\n  transform: scale(1.05);\n}\n\n.founder-image {\n  max-width: 32%;\n}\n\n.text-content {\n  flex: 1;\n}\n\n.values-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 30px;\n}\n\n.value-item {\n  background-color: #f8f8f8;\n  padding: 30px;\n  border-radius: 15px;\n  box-shadow: 0 5px 15px var(--shadow-color);\n  transition: transform 0.3s ease;\n}\n\n.value-item:hover {\n  transform: translateY(-10px);\n}\n\n.value-item h3 {\n  font-size: 24px;\n  color: var(--accent-color);\n  margin-bottom: 15px;\n}\n\n.section-content p{\n  font-size: 20px;\n}\n.cta-button {\n  display: inline-block;\n  background-color: var(--primary-color);\n  color: #fff;\n  padding: 15px 30px;\n  border-radius: 30px;\n  text-decoration: none;\n  font-weight: 600;\n  transition: all 0.3s ease;\n  margin-top: 20px;\n}\n\n.cta-button:hover {\n  background-color: var(--accent-color);\n  transform: translateY(-3px);\n  box-shadow: 0 5px 15px var(--shadow-color);\n}\n\n@media (max-width: 768px) {\n  .content-container {\n    padding: 30px;\n  }\n\n  .main-heading {\n    font-size: 36px;\n  }\n\n  .sub-heading {\n    font-size: 20px;\n  }\n\n  .section-content {\n    flex-direction: column;\n  }\n\n  .section-content.reverse {\n    flex-direction: column;\n  }\n\n  .section-image, .founder-image {\n    max-width: 10%;\n    margin-bottom: 20px;\n  }\n\n}\n</style>",
+        "full_width": false,
+        "show_section_divider": false,
+        "padding_top": 28,
+        "padding_bottom": 28,
+        "full_width_mobile": false,
+        "show_section_divider_mobile": false,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28
+      }
+    }
+  },
+  "order": [
+    "promotion_banner_RaVegq",
+    "main",
+    "custom_liquid_xP4XJE"
+  ]
+}

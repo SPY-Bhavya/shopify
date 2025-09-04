@@ -1,0 +1,621 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_tax_and_shipping": false,
+            "text_size_price": 70
+          }
+        },
+        "badges": {
+          "type": "badges",
+          "settings": {}
+        },
+        "html_f3VyBC": {
+          "type": "html",
+          "settings": {
+            "custom_html": "<div style=\"background-color:#6b7050; padding:10px 20px; color:#fff; font-weight:bold; text-align:center; font-size:16px;\">\n  Free Shipping on Every Order\n</div>"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "show_variant_option": true,
+            "enable_color_swatches": true,
+            "swatch_size": "small"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {
+            "style": "adapt"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_button_style": "primary",
+            "show_dynamic_checkout": false,
+            "show_add_to_cart": true,
+            "show_gift_card_recipient": true,
+            "pickup_availability": true,
+            "hide_when_pre_order": false,
+            "preorder_button_label": "Pre-order",
+            "preorder_message": "<p>This product will be available for sale in 2 weeks, but you can pre-order now to receive 10% discount!</p>",
+            "preorder_show_dynamic_button": false,
+            "show_background": false,
+            "box_type": "round",
+            "background_color_light": "#e4edfa",
+            "message_color_light": "#568ddd",
+            "background_color_dark": "#122540",
+            "message_color_dark": "#568ddd",
+            "button_light": "rgba(0,0,0,0)",
+            "button_text_light": "rgba(0,0,0,0)",
+            "button_hover_light": "rgba(0,0,0,0)",
+            "button_text_hover_light": "rgba(0,0,0,0)",
+            "secondary_button_light": "rgba(0,0,0,0)",
+            "secondary_button_text_light": "rgba(0,0,0,0)",
+            "button_dark": "rgba(0,0,0,0)",
+            "button_text_dark": "rgba(0,0,0,0)",
+            "button_hover_dark": "rgba(0,0,0,0)",
+            "button_text_hover_dark": "rgba(0,0,0,0)",
+            "secondary_button_dark": "rgba(0,0,0,0)",
+            "secondary_button_text_dark": "rgba(0,0,0,0)"
+          }
+        },
+        "html_mfWwKc": {
+          "type": "html",
+          "settings": {
+            "custom_html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Available Offers</title>\n  <style>\n    * {box-sizing: border-box;}\n    .npdp-available-offers{width:100%;max-width:1200px;margin:0 auto;padding:20px;background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.1);}\n    .cstm_available_offers{width:100%;}\n    .available_offers_heading{display:flex;align-items:center;gap:12px;}\n    .available_offers_heading img{width:40px;height:40px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);}\n    .available_offers_heading h3{font-size:24px;font-weight:700;color:#1a1a2e;margin:0;text-transform:capitalize;}\n    .npdp_available_offers_slider{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:10px 0;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;}\n    .npdp_available_offers_slider::-webkit-scrollbar{height:6px;}\n    .npdp_available_offers_slider::-webkit-scrollbar-track{background:#f1f5f9;border-radius:3px;}\n    .npdp_available_offers_slider::-webkit-scrollbar-thumb{background:#6b7050;border-radius:3px;}\n    .available_slide{min-width:280px;flex-shrink:0;background:#fff;border:2px solid #e2e8f0;border-radius:12px;padding:10px;box-shadow:0 4px 16px rgba(0,0,0,0.08);transition:.3s ease;cursor:pointer;}\n    .available_slide:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(111,222,143,0.2);border-color:#6b7050;}\n    .off_main_div{margin-bottom:16px;}\n    .off_heading{font-size:20px;font-weight:800;margin:0 0 6px;color:#1a1a2e;line-height:1.2;}\n    .available_slide .off_heading{color:#6b7050;}\n    .off_text{font-size:14px;font-weight:500;color:#64748b;margin:0;line-height:1.4;}\n    .offer__sec{display:flex;flex-direction:column;gap:12px;}\n    .offer_code{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:8px;padding:5px;transition:.3s;}\n    .available_slide:hover .offer_code{border-color:#6b7050;background:rgba(222,111,123,.05);}\n    .offer_code p{margin:0;font-size:14px;font-weight:600;color:#1a1a2e;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;}\n    .copy__this{font-weight:800;color:#6b7050;font-size:16px;letter-spacing:1px;}\n    .copy_code{background:#6b7050;color:#fff;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:700;text-align:center;cursor:pointer;transition:.3s;border:none;outline:none;}\n    .copy_code:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(4,41,16,.3);}\n    .copy_code:active{transform:translateY(0);}\n    .npdp-available-text{margin-top:16px;text-align:center;}\n    .npdp-available-text p{font-size:14px;color:#64748b;margin:0;}\n    @media(max-width:768px){.npdp-available-offers{padding:10px;}.available_offers_heading h3{font-size:20px;}.available_slide{min-width:240px;padding:16px;}.off_heading{font-size:18px;}.npdp_available_offers_slider{gap:12px;}}\n    @media(max-width:480px){.available_slide{min-width:220px;padding:14px;}.off_heading{font-size:16px;}}\n    @media(max-width:767px){.desktop-visible{display:block!important;}}\n  </style>\n</head>\n<body>\n  <div class=\"npdp-available-offers desktop-visible\">\n    <div class=\"cstm_available_offers\">\n      <div class=\"available_offers_heading\">\n        <img src=\"https://cdn.shopify.com/s/files/1/0919/1443/6913/files/Untitled_design_12.png?v=1753369495\" alt=\"Available Offers\">\n        <h3>Available Offers</h3>\n      </div>\n      \n      <div class=\"npdp_available_offers_slider\">\n        <div class=\"available_slide\">\n          <div class=\"off_main_div\">\n            <p class=\"off_heading\">Free Gift on ₹999</p>\n            <p class=\"off_text\">Get a Radiance Sunscreen</p>\n          </div>\n          <div class=\"offer__sec\">\n            <div class=\"offer_code\"><p>No code required <span class=\"copy__this\"></span></p></div>\n          </div>\n        </div>\n        <div class=\"available_slide\">\n          <div class=\"off_main_div\">\n            <p class=\"off_heading\">Free Gift on ₹799</p>\n            <p class=\"off_text\">Get a Moisturizing Soap</p>\n          </div>\n          <div class=\"offer__sec\">\n            <div class=\"offer_code\"><p>No code required <span class=\"copy__this\"></span></p></div>\n          </div>\n        </div>\n      </div>\n\n      <div class=\"npdp-available-text\">\n        <p></p>\n      </div>\n    </div>\n  </div>\n</body>\n</html>"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "show_in_tab": false,
+            "open_by_default": false,
+            "make_content_center": false,
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "heading": "Description",
+            "number_of_lines_shown": "none",
+            "read_more_label": "Read more",
+            "see_less_label": "See less"
+          }
+        },
+        "collapsible-row-0": {
+          "type": "collapsible_tab",
+          "settings": {
+            "open_by_default": false,
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "use_secondary_background": false,
+            "heading": "Description",
+            "tab_content": "<p><strong>It Treats:</strong></p><ol><li>Excess oil & clogged pores.</li><li>Dullness & uneven skin tone.</li><li>Sun damage & blue light exposure.<br/></li></ol><p>Meet your ultimate skincare duo—Cristello Brightening Face Wash and Skin Radiance Sunscreen Gel SPF 50+. This power-packed combo cleanses, brightens, and protects your skin in just two steps. Start with the Face Wash to remove excess oil, dirt, and dullness, and follow up with the Sunscreen for lightweight, all-day sun and blue light protection. Perfect for an effortless, effective routine!</p><p><strong>Ideal for Skin Type:</strong><br/>Oily & Combination skin<br/>Dull, tired skin<br/>Those exposed to sun, pollution, & digital screens</p><p><strong>Reason to Use It:</strong><br/>Your skin deserves a complete care routine—deep cleansing + broad-spectrum sun protection, all in one combo! Fresh, clear skin + zero greasiness—just how skincare should be.<br/><br/><strong>How It Works:</strong><br/><strong>Face Wash:</strong> Cleanses deeply, controls oil, and brightens skin without stripping moisture.<br/><strong>Sunscreen:</strong> Shields against UVA, UVB, & blue light, keeping skin hydrated & protected.</p><p><strong>How to Use:</strong><br/>Step 1: Apply a small amount of Face Wash onto wet skin, massage gently, and rinse.<br/>Step 2: Take a generous amount of Sunscreen, apply evenly on face & neck.<br/>Step 3: Reapply sunscreen every 3 hours for continuous protection.</p>"
+          }
+        },
+        "collapsible-row-1": {
+          "type": "collapsible_tab",
+          "settings": {
+            "open_by_default": false,
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "use_secondary_background": false,
+            "heading": "Additional Information",
+            "tab_content": "<p>Mfg. Date: 12/2024<br/>Facewash<br/>Manufactured by:<br/>ZYMO Cosmetics<br/>Block No. 115, Santej Vadsar Road, Santej-382721, Gujarat, India<br/><br/>Mfg. Date: 01/2025<br/>Sunscreen<br/>Manufactured by:<br/>Vrise Natural & Organic Cosmetic Products Pvt. Ltd., (WHO GMP & An ISO 9001:2015 Certified Company) Nand Nagar Industrial Estate, Phase-I, Mahuakhera Ganj, Kashipur, Uttarakhand-244713<br/><br/>Marketed by:<br/>Cutis Pharma<br/>5/1, 4th Main, MRCR Layout, Magadi Main Rd., Govindaraja Nagar Ward, MC Layout, Vijayanagar, Bengaluru, Karnataka - 560 040.<br/>Customer Care: 080-2<br/><br/></p>"
+          }
+        },
+        "html_AU66Tj": {
+          "type": "html",
+          "settings": {
+            "custom_html": "<div style=\"text-align:center;\">\n  <img src=\"https://cdn.shopify.com/s/files/1/0919/1443/6913/files/Untitled_design_4.png?v=1742469780\" \n       alt=\"Feature Banner\" \n       style=\"width: 100%; max-width: 600px; margin-bottom:20px;\">\n       \n  <a href=\"#\" class=\"button\">\n    Shop Now\n  </a>\n</div>"
+          }
+        },
+        "8607df6c-bc3d-4e31-8e1e-4a4847d94b7a": {
+          "type": "social_sharing",
+          "settings": {}
+        },
+        "0a15073f-ff42-43c0-a1d0-015c97a0b110": {
+          "type": "sticky_add_to_cart",
+          "settings": {
+            "desktop_display_type": "full_width",
+            "show_quantity_selector": false,
+            "link_to_atc_btn": false
+          }
+        }
+      },
+      "block_order": [
+        "price",
+        "badges",
+        "html_f3VyBC",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "html_mfWwKc",
+        "description",
+        "collapsible-row-0",
+        "collapsible-row-1",
+        "html_AU66Tj",
+        "8607df6c-bc3d-4e31-8e1e-4a4847d94b7a",
+        "0a15073f-ff42-43c0-a1d0-015c97a0b110"
+      ],
+      "settings": {
+        "enable_sticky_image": true,
+        "show_product_name": true,
+        "title_size": 100,
+        "heading_tag": "h1",
+        "show_vendor": false,
+        "link_vendor": false,
+        "make_content_center": false,
+        "desktop_layout": "left",
+        "desktop_media_layout": "thumbnail_slider",
+        "show_arrow_button": true,
+        "mobile_media_size": "full_width",
+        "show_thumnail_mobile": false,
+        "transition_style": "fade",
+        "image_ratio": "portrait",
+        "thumbnail_position": "vertical",
+        "enable_image_zoom": false,
+        "zoom_effect": "enlarge",
+        "enable_video_autoplay": false,
+        "enable_video_loop": false,
+        "show_first_image_avaiable": true,
+        "show_media_with_variant_selected": false,
+        "option_to_classify_variant_media": "",
+        "enable_microdata": false,
+        "show_breadcrumbs": true,
+        "show_breadcrumbs_border": true,
+        "full_width_breadcrumb": true,
+        "desktop_content_alignment": "text-center",
+        "mobile_content_alignment": "text-center",
+        "background_color_light": "rgba(0,0,0,0)",
+        "text_color_light": "rgba(0,0,0,0)",
+        "textlink_color_light": "rgba(0,0,0,0)",
+        "background_color_dark": "rgba(0,0,0,0)",
+        "text_color_dark": "rgba(0,0,0,0)",
+        "textlink_color_dark": "rgba(0,0,0,0)",
+        "full_width": true,
+        "spacing_col": "small",
+        "padding_top": 60,
+        "padding_bottom": 80,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 28
+      }
+    },
+    "video_shopping_qBTXWH": {
+      "type": "video-shopping",
+      "blocks": {
+        "shoppable_video_hRKDyY": {
+          "type": "shoppable_video",
+          "settings": {
+            "video": "shopify://files/videos/061b042f2d434affa5436901301b15d7.HD-1080p-2.5Mbps-43186423.mp4",
+            "show_sound_control": true,
+            "video_url": "",
+            "enable_video_autoplay": true,
+            "video_alt_text": "",
+            "integrated_social_media": "icon-instagram",
+            "account_username": "",
+            "social_account_url": "",
+            "social_post": "",
+            "image": "shopify://shop_images/download_a175d18f-a17b-4894-a7fb-5cad5a8e262b.webp",
+            "product_1": "cristello-radiance-night-serum-30ml",
+            "hotspot_desktop_horizontal_1": 0,
+            "hotspot_desktop_vertical_1": 0,
+            "hotspot_mobile_horizontal_1": 27,
+            "hotspot_mobile_vertical_1": 19,
+            "product_2": "",
+            "hotspot_desktop_horizontal_2": 0,
+            "hotspot_desktop_vertical_2": 0,
+            "hotspot_mobile_horizontal_2": 0,
+            "hotspot_mobile_vertical_2": 0,
+            "product_3": "",
+            "hotspot_desktop_horizontal_3": 0,
+            "hotspot_desktop_vertical_3": 0,
+            "hotspot_mobile_horizontal_3": 0,
+            "hotspot_mobile_vertical_3": 0,
+            "product_4": "",
+            "hotspot_desktop_horizontal_4": 0,
+            "hotspot_desktop_vertical_4": 0,
+            "hotspot_mobile_horizontal_4": 0,
+            "hotspot_mobile_vertical_4": 0,
+            "product_5": "",
+            "hotspot_desktop_horizontal_5": 0,
+            "hotspot_desktop_vertical_5": 0,
+            "hotspot_mobile_horizontal_5": 0,
+            "hotspot_mobile_vertical_5": 0
+          }
+        },
+        "shoppable_video_EQNVPq": {
+          "type": "shoppable_video",
+          "settings": {
+            "video": "shopify://files/videos/03b1b3a34e8841fa8e6be7e06d6147a5.HD-1080p-3.3Mbps-43186424.mp4",
+            "show_sound_control": true,
+            "video_url": "",
+            "enable_video_autoplay": true,
+            "video_alt_text": "",
+            "integrated_social_media": "icon-instagram",
+            "account_username": "",
+            "social_account_url": "",
+            "social_post": "",
+            "product_1": "cristello-pigment-correction-serum-30ml",
+            "hotspot_desktop_horizontal_1": 30,
+            "hotspot_desktop_vertical_1": 27,
+            "hotspot_mobile_horizontal_1": 27,
+            "hotspot_mobile_vertical_1": 24,
+            "product_2": "",
+            "hotspot_desktop_horizontal_2": 53,
+            "hotspot_desktop_vertical_2": 27,
+            "hotspot_mobile_horizontal_2": 54,
+            "hotspot_mobile_vertical_2": 25,
+            "product_3": "",
+            "hotspot_desktop_horizontal_3": 64,
+            "hotspot_desktop_vertical_3": 50,
+            "hotspot_mobile_horizontal_3": 65,
+            "hotspot_mobile_vertical_3": 50,
+            "product_4": "",
+            "hotspot_desktop_horizontal_4": 20,
+            "hotspot_desktop_vertical_4": 20,
+            "hotspot_mobile_horizontal_4": 20,
+            "hotspot_mobile_vertical_4": 20,
+            "product_5": "",
+            "hotspot_desktop_horizontal_5": 20,
+            "hotspot_desktop_vertical_5": 20,
+            "hotspot_mobile_horizontal_5": 20,
+            "hotspot_mobile_vertical_5": 20
+          }
+        },
+        "shoppable_video_iBEi4Q": {
+          "type": "shoppable_video",
+          "settings": {
+            "video": "shopify://files/videos/44a26b01f4de42ce8219bf0a308ffc54.HD-1080p-3.3Mbps-43005212.mp4",
+            "show_sound_control": true,
+            "video_url": "",
+            "enable_video_autoplay": true,
+            "video_alt_text": "",
+            "integrated_social_media": "icon-instagram",
+            "account_username": "",
+            "social_account_url": "",
+            "social_post": "",
+            "product_1": "cristello-skin-radiance-sunscreen-gel-spf-50-pa-best-sunscreen-for-normal-to-oily-skin-50g",
+            "hotspot_desktop_horizontal_1": 30,
+            "hotspot_desktop_vertical_1": 30,
+            "hotspot_mobile_horizontal_1": 27,
+            "hotspot_mobile_vertical_1": 20,
+            "product_2": "",
+            "hotspot_desktop_horizontal_2": 53,
+            "hotspot_desktop_vertical_2": 27,
+            "hotspot_mobile_horizontal_2": 54,
+            "hotspot_mobile_vertical_2": 25,
+            "product_3": "",
+            "hotspot_desktop_horizontal_3": 64,
+            "hotspot_desktop_vertical_3": 50,
+            "hotspot_mobile_horizontal_3": 65,
+            "hotspot_mobile_vertical_3": 50,
+            "product_4": "",
+            "hotspot_desktop_horizontal_4": 20,
+            "hotspot_desktop_vertical_4": 20,
+            "hotspot_mobile_horizontal_4": 20,
+            "hotspot_mobile_vertical_4": 20,
+            "product_5": "",
+            "hotspot_desktop_horizontal_5": 20,
+            "hotspot_desktop_vertical_5": 20,
+            "hotspot_mobile_horizontal_5": 20,
+            "hotspot_mobile_vertical_5": 20
+          }
+        },
+        "shoppable_video_mf9RXw": {
+          "type": "shoppable_video",
+          "settings": {
+            "video": "shopify://files/videos/01e699b4ae4540f59add17ff1ec7dd7b.HD-1080p-2.5Mbps-43005819.mp4",
+            "show_sound_control": true,
+            "video_url": "",
+            "enable_video_autoplay": true,
+            "video_alt_text": "",
+            "integrated_social_media": "icon-instagram",
+            "account_username": "",
+            "social_account_url": "",
+            "social_post": "",
+            "product_1": "cristello-instant-brightening-facewash",
+            "hotspot_desktop_horizontal_1": 30,
+            "hotspot_desktop_vertical_1": 22,
+            "hotspot_mobile_horizontal_1": 27,
+            "hotspot_mobile_vertical_1": 20,
+            "product_2": "",
+            "hotspot_desktop_horizontal_2": 53,
+            "hotspot_desktop_vertical_2": 27,
+            "hotspot_mobile_horizontal_2": 54,
+            "hotspot_mobile_vertical_2": 25,
+            "product_3": "",
+            "hotspot_desktop_horizontal_3": 64,
+            "hotspot_desktop_vertical_3": 50,
+            "hotspot_mobile_horizontal_3": 65,
+            "hotspot_mobile_vertical_3": 50,
+            "product_4": "",
+            "hotspot_desktop_horizontal_4": 20,
+            "hotspot_desktop_vertical_4": 20,
+            "hotspot_mobile_horizontal_4": 20,
+            "hotspot_mobile_vertical_4": 20,
+            "product_5": "",
+            "hotspot_desktop_horizontal_5": 20,
+            "hotspot_desktop_vertical_5": 20,
+            "hotspot_mobile_horizontal_5": 20,
+            "hotspot_mobile_vertical_5": 20
+          }
+        },
+        "shoppable_video_acEWN3": {
+          "type": "shoppable_video",
+          "settings": {
+            "video": "shopify://files/videos/c86fa3535a7a40a79f8b0e8b694dacea.HD-1080p-2.5Mbps-43005674.mp4",
+            "show_sound_control": true,
+            "video_url": "",
+            "enable_video_autoplay": true,
+            "video_alt_text": "",
+            "integrated_social_media": "icon-instagram",
+            "account_username": "",
+            "social_account_url": "",
+            "social_post": "",
+            "image": "shopify://shop_images/shop-local.jpg",
+            "product_1": "cristello-skin-radiance-sunscreen-gel-spf-50-pa-best-sunscreen-for-normal-to-oily-skin-50g",
+            "hotspot_desktop_horizontal_1": 30,
+            "hotspot_desktop_vertical_1": 27,
+            "hotspot_mobile_horizontal_1": 27,
+            "hotspot_mobile_vertical_1": 20,
+            "product_2": "",
+            "hotspot_desktop_horizontal_2": 53,
+            "hotspot_desktop_vertical_2": 27,
+            "hotspot_mobile_horizontal_2": 54,
+            "hotspot_mobile_vertical_2": 25,
+            "product_3": "",
+            "hotspot_desktop_horizontal_3": 64,
+            "hotspot_desktop_vertical_3": 50,
+            "hotspot_mobile_horizontal_3": 65,
+            "hotspot_mobile_vertical_3": 50,
+            "product_4": "",
+            "hotspot_desktop_horizontal_4": 20,
+            "hotspot_desktop_vertical_4": 20,
+            "hotspot_mobile_horizontal_4": 20,
+            "hotspot_mobile_vertical_4": 20,
+            "product_5": "",
+            "hotspot_desktop_horizontal_5": 20,
+            "hotspot_desktop_vertical_5": 20,
+            "hotspot_mobile_horizontal_5": 20,
+            "hotspot_mobile_vertical_5": 20
+          }
+        }
+      },
+      "block_order": [
+        "shoppable_video_hRKDyY",
+        "shoppable_video_EQNVPq",
+        "shoppable_video_iBEi4Q",
+        "shoppable_video_mf9RXw",
+        "shoppable_video_acEWN3"
+      ],
+      "custom_css": [
+        ".flex.flex-row {display: flex; flex-direction: row; width: 224px; height: 75px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; align-items: left; /* keeps content vertically centered */}"
+      ],
+      "name": "t:sections.video_shopping.name",
+      "settings": {
+        "heading": "See the Cristello Glow in Action",
+        "highlight_type": "underline",
+        "heading_size": 170,
+        "heading_tag": "h2",
+        "heading_alignment": "center",
+        "subheading": "",
+        "video_layout": "aspect-[9/16]",
+        "product_card_position": "bottom",
+        "enable_hotspots": false,
+        "enable_desktop_slider": true,
+        "swiper_on_mobile": true,
+        "auto_play": true,
+        "change_slides_speed": 5,
+        "background_color_light": "rgba(0,0,0,0)",
+        "heading_light": "rgba(0,0,0,0)",
+        "color_heading_highlight_light": "rgba(0,0,0,0)",
+        "hotspot_color_light": "rgba(0,0,0,0)",
+        "background_color_dark": "rgba(0,0,0,0)",
+        "heading_dark": "rgba(0,0,0,0)",
+        "color_heading_highlight_dark": "rgba(0,0,0,0)",
+        "hotspot_color_dark": "rgba(0,0,0,0)",
+        "columns_desktop": 5,
+        "rows_desktop": 1,
+        "spacing": 22,
+        "full_width": true,
+        "show_section_divider": false,
+        "padding_top": 8,
+        "padding_bottom": 16,
+        "spacing_mobile": 43,
+        "full_width_mobile": true,
+        "show_section_divider_mobile": true,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You May Also Like...",
+        "highlight_type": "underline",
+        "heading_size": 180,
+        "heading_tag": "h2",
+        "heading_alignment": "center",
+        "products_to_show": 5,
+        "background_color_light": "",
+        "background_color_dark": "",
+        "show_vendor": false,
+        "show_rating": false,
+        "show_highlighted_attributes": true,
+        "show_quickview": true,
+        "enable_carousel_desktop": false,
+        "enable_swiper_mobile": true,
+        "enable_arrow_mobile": false,
+        "columns_desktop": 5,
+        "full_width": true,
+        "show_section_divider": true,
+        "spacing": 20,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "columns_mobile": "2",
+        "show_section_divider_mobile": true,
+        "spacing_mobile": 16,
+        "padding_top_mobile": 16,
+        "padding_bottom_mobile": 20
+      }
+    },
+    "multicolumn_YripHk": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_BRAfwh": {
+          "type": "column",
+          "settings": {
+            "icon": "shopping-cart",
+            "another_icon": "",
+            "custom_image": "shopify://shop_images/download_c8de9ae2-6936-4e64-95a5-061761a05f86.webp",
+            "custom_icon": "",
+            "title": "COD Available",
+            "highlight_type": "underline",
+            "title_link": "",
+            "open_new_window": false,
+            "heading_size": 150,
+            "text": ""
+          }
+        },
+        "column_pR4MDM": {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "another_icon": "",
+            "custom_image": "shopify://shop_images/download_d423fda8-230f-4f06-aeb9-2b5096403dc0.webp",
+            "custom_icon": "",
+            "title": "12 Hour Dispatch",
+            "highlight_type": "underline",
+            "title_link": "",
+            "open_new_window": false,
+            "heading_size": 160,
+            "text": ""
+          }
+        },
+        "column_zJaQWU": {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "another_icon": "",
+            "custom_image": "shopify://shop_images/download_109b052f-28fe-466a-b71a-6d3630a77111.webp",
+            "custom_icon": "",
+            "title": "Tested By Dermats",
+            "highlight_type": "font_highlight",
+            "title_link": "",
+            "open_new_window": false,
+            "heading_size": 160,
+            "text": ""
+          }
+        },
+        "column_nKVEVU": {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "another_icon": "",
+            "custom_image": "shopify://shop_images/download_2efe0623-4f86-47ae-a69a-545688562706.webp",
+            "custom_icon": "",
+            "title": "100% Cruelty Free",
+            "highlight_type": "underline",
+            "title_link": "",
+            "open_new_window": false,
+            "heading_size": 160,
+            "text": ""
+          }
+        },
+        "column_MDn9xW": {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "another_icon": "",
+            "custom_image": "shopify://shop_images/download_91102750-8b74-42ac-8d40-fd3b715fe419.webp",
+            "custom_icon": "",
+            "title": "Made Safe For Indian Skin",
+            "highlight_type": "underline",
+            "title_link": "",
+            "open_new_window": false,
+            "heading_size": 160,
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_BRAfwh",
+        "column_pR4MDM",
+        "column_zJaQWU",
+        "column_nKVEVU",
+        "column_MDn9xW"
+      ],
+      "custom_css": [
+        ".text-column-with-icon {margin-left: 30px; margin-right: 30px;}"
+      ],
+      "name": "t:sections.multicolumn.name",
+      "settings": {
+        "title": "",
+        "highlight_type": "underline",
+        "heading_size": 100,
+        "heading_tag": "h2",
+        "secondary_background": "none",
+        "border_column": "column",
+        "column_content_alignment": "center",
+        "icon_position": "above",
+        "icon_size": 100,
+        "enable_desktop_slider": true,
+        "swiper_on_mobile": false,
+        "enable_arrow_mobile": false,
+        "auto_play": true,
+        "change_bar_every": 5,
+        "background_color_light": "rgba(0,0,0,0)",
+        "heading_light": "#6b7050",
+        "text_light": "#6b7050",
+        "color_heading_highlight_light": "#6b7050",
+        "line_border_light": "#ffffff",
+        "color_icon_light": "rgba(0,0,0,0)",
+        "background_color_dark": "rgba(0,0,0,0)",
+        "heading_dark": "rgba(0,0,0,0)",
+        "text_dark": "rgba(0,0,0,0)",
+        "color_heading_highlight_dark": "rgba(0,0,0,0)",
+        "line_border_dark": "rgba(0,0,0,0)",
+        "color_icon_dark": "rgba(0,0,0,0)",
+        "column_layout_desktop": "lg:w-1/5",
+        "section_height_desktop": "md:py-7",
+        "spacing_desktop": 12,
+        "full_width": true,
+        "padding_full_width": false,
+        "show_section_divider": false,
+        "padding_top": 28,
+        "padding_bottom": 28,
+        "column_layout_mobile": "w-full",
+        "section_height_mobile": "py-5",
+        "spacing_mobile": 16,
+        "full_width_mobile": false,
+        "show_section_divider_mobile": false,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20
+      }
+    }
+  },
+  "order": [
+    "main",
+    "video_shopping_qBTXWH",
+    "product-recommendations",
+    "multicolumn_YripHk"
+  ]
+}

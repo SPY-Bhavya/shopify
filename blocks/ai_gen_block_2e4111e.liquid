@@ -1,0 +1,583 @@
+{% doc %}
+  @prompt
+    add featured categories in these section and create 4 category block with image adding option and adding text option
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-featured-categories-{{ ai_gen_id }} {
+    padding: {{ block.settings.section_padding_top }}px 0 {{ block.settings.section_padding_bottom }}px;
+    background-color: {{ block.settings.background_color }};
+  }
+
+  .ai-featured-categories__container-{{ ai_gen_id }} {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .ai-featured-categories__header-{{ ai_gen_id }} {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .ai-featured-categories__title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.heading_size }}px;
+    color: {{ block.settings.heading_color }};
+    margin: 0 0 16px;
+  }
+
+  .ai-featured-categories__subtitle-{{ ai_gen_id }} {
+    font-size: {{ block.settings.subtitle_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0;
+  }
+
+  .ai-featured-categories__grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat({{ block.settings.columns_desktop }}, 1fr);
+    gap: {{ block.settings.grid_gap }}px;
+  }
+
+  .ai-category-card-{{ ai_gen_id }} {
+    position: relative;
+    border-radius: {{ block.settings.card_border_radius }}px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    background-color: {{ block.settings.card_background }};
+  }
+
+  .ai-category-card-{{ ai_gen_id }}:hover {
+    transform: translateY(-4px);
+  }
+
+  .ai-category-card__image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    height: {{ block.settings.image_height }}px;
+    overflow: hidden;
+  }
+
+  .ai-category-card__image-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .ai-category-card-{{ ai_gen_id }}:hover .ai-category-card__image-{{ ai_gen_id }} {
+    transform: scale(1.05);
+  }
+
+  .ai-category-card__image-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .ai-category-card__image-placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  .ai-category-card__overlay-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent 0%, {{ block.settings.overlay_color }} 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 24px;
+  }
+
+  .ai-category-card__content-{{ ai_gen_id }} {
+    color: {{ block.settings.overlay_text_color }};
+    text-align: {{ block.settings.text_alignment }};
+    width: 100%;
+  }
+
+  .ai-category-card__title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.card_title_size }}px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    line-height: 1.2;
+  }
+
+  .ai-category-card__description-{{ ai_gen_id }} {
+    font-size: {{ block.settings.card_description_size }}px;
+    margin: 0;
+    opacity: 0.9;
+    line-height: 1.4;
+  }
+
+  .ai-category-card__content-bottom-{{ ai_gen_id }} {
+    padding: 20px;
+    text-align: {{ block.settings.text_alignment }};
+  }
+
+  .ai-category-card__content-bottom-{{ ai_gen_id }} .ai-category-card__title-{{ ai_gen_id }} {
+    color: {{ block.settings.heading_color }};
+  }
+
+  .ai-category-card__content-bottom-{{ ai_gen_id }} .ai-category-card__description-{{ ai_gen_id }} {
+    color: {{ block.settings.text_color }};
+  }
+
+  .ai-category-card__link-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .ai-category-card__empty-state-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-featured-categories__grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat({{ block.settings.columns_mobile }}, 1fr);
+      gap: {{ block.settings.grid_gap | times: 0.75 }}px;
+    }
+
+    .ai-category-card__image-wrapper-{{ ai_gen_id }} {
+      height: {{ block.settings.image_height | times: 0.8 }}px;
+    }
+
+    .ai-category-card__overlay-{{ ai_gen_id }} {
+      padding: 16px;
+    }
+
+    .ai-category-card__content-bottom-{{ ai_gen_id }} {
+      padding: 16px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-featured-categories-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-featured-categories__container-{{ ai_gen_id }}">
+    {% if block.settings.section_title != blank or block.settings.section_subtitle != blank %}
+      <div class="ai-featured-categories__header-{{ ai_gen_id }}">
+        {% if block.settings.section_title != blank %}
+          <h2 class="ai-featured-categories__title-{{ ai_gen_id }}">{{ block.settings.section_title }}</h2>
+        {% endif %}
+        {% if block.settings.section_subtitle != blank %}
+          <p class="ai-featured-categories__subtitle-{{ ai_gen_id }}">{{ block.settings.section_subtitle }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="ai-featured-categories__grid-{{ ai_gen_id }}">
+      {% for i in (1..4) %}
+        {% liquid
+          assign category_image_key = 'category_' | append: i | append: '_image'
+          assign category_title_key = 'category_' | append: i | append: '_title'
+          assign category_description_key = 'category_' | append: i | append: '_description'
+          assign category_link_key = 'category_' | append: i | append: '_link'
+
+          assign category_image = block.settings[category_image_key]
+          assign category_title = block.settings[category_title_key]
+          assign category_description = block.settings[category_description_key]
+          assign category_link = block.settings[category_link_key]
+
+          assign has_content = false
+          if category_title != blank or category_description != blank
+            assign has_content = true
+          endif
+
+          assign show_overlay = false
+          if block.settings.text_overlay and category_image and has_content
+            assign show_overlay = true
+          endif
+        %}
+
+        <div class="ai-category-card-{{ ai_gen_id }}">
+          {% if category_link != blank %}
+            <a href="{{ category_link }}" class="ai-category-card__link-{{ ai_gen_id }}" aria-label="View {{ category_title | default: 'category' }}"></a>
+          {% endif %}
+
+          <div class="ai-category-card__image-wrapper-{{ ai_gen_id }}">
+            {% if category_image %}
+              <img
+                src="{{ category_image | image_url: width: 600 }}"
+                alt="{{ category_image.alt | escape }}"
+                class="ai-category-card__image-{{ ai_gen_id }}"
+                loading="lazy"
+                width="600"
+                height="{{ block.settings.image_height }}"
+              >
+            {% else %}
+              <div class="ai-category-card__image-placeholder-{{ ai_gen_id }}">
+                {{ 'collection-1' | placeholder_svg_tag }}
+                {% unless has_content %}
+                  <div class="ai-category-card__empty-state-{{ ai_gen_id }}">
+                    Add image and content for category {{ i }}
+                  </div>
+                {% endunless %}
+              </div>
+            {% endif %}
+
+            {% if show_overlay %}
+              <div class="ai-category-card__overlay-{{ ai_gen_id }}">
+                <div class="ai-category-card__content-{{ ai_gen_id }}">
+                  {% if category_title != blank %}
+                    <h3 class="ai-category-card__title-{{ ai_gen_id }}">{{ category_title }}</h3>
+                  {% endif %}
+                  {% if category_description != blank %}
+                    <p class="ai-category-card__description-{{ ai_gen_id }}">{{ category_description }}</p>
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+          </div>
+
+          {% if has_content and show_overlay == false %}
+            <div class="ai-category-card__content-bottom-{{ ai_gen_id }}">
+              {% if category_title != blank %}
+                <h3 class="ai-category-card__title-{{ ai_gen_id }}">{{ category_title }}</h3>
+              {% endif %}
+              {% if category_description != blank %}
+                <p class="ai-category-card__description-{{ ai_gen_id }}">{{ category_description }}</p>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured categories",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section content"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section title",
+      "default": "Shop by Category"
+    },
+    {
+      "type": "text",
+      "id": "section_subtitle",
+      "label": "Section subtitle",
+      "default": "Discover our curated collections"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "options": [
+        {"value": "2", "label": "2"},
+        {"value": "3", "label": "3"},
+        {"value": "4", "label": "4"}
+      ],
+      "default": "4"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "options": [
+        {"value": "1", "label": "1"},
+        {"value": "2", "label": "2"}
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Grid gap",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "Image height",
+      "min": 200,
+      "max": 400,
+      "step": 20,
+      "unit": "px",
+      "default": 280
+    },
+    {
+      "type": "header",
+      "content": "Text style"
+    },
+    {
+      "type": "checkbox",
+      "id": "text_overlay",
+      "label": "Show text over image",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {"value": "left", "label": "Left"},
+        {"value": "center", "label": "Center"},
+        {"value": "right", "label": "Right"}
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Section heading size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "label": "Section subtitle size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "label": "Card title size",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_description_size",
+      "label": "Card description size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Image overlay color",
+      "default": "rgba(0,0,0,0.4)"
+    },
+    {
+      "type": "color",
+      "id": "overlay_text_color",
+      "label": "Overlay text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Card border radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section padding top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Category 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "category_1_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "category_1_title",
+      "label": "Title",
+      "default": "Women's Fashion"
+    },
+    {
+      "type": "text",
+      "id": "category_1_description",
+      "label": "Description",
+      "default": "Discover the latest trends"
+    },
+    {
+      "type": "url",
+      "id": "category_1_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Category 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "category_2_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "category_2_title",
+      "label": "Title",
+      "default": "Men's Fashion"
+    },
+    {
+      "type": "text",
+      "id": "category_2_description",
+      "label": "Description",
+      "default": "Style that speaks volumes"
+    },
+    {
+      "type": "url",
+      "id": "category_2_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Category 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "category_3_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "category_3_title",
+      "label": "Title",
+      "default": "Accessories"
+    },
+    {
+      "type": "text",
+      "id": "category_3_description",
+      "label": "Description",
+      "default": "Complete your look"
+    },
+    {
+      "type": "url",
+      "id": "category_3_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Category 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "category_4_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "category_4_title",
+      "label": "Title",
+      "default": "Sale Items"
+    },
+    {
+      "type": "text",
+      "id": "category_4_description",
+      "label": "Description",
+      "default": "Great deals await"
+    },
+    {
+      "type": "url",
+      "id": "category_4_link",
+      "label": "Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured categories"
+    }
+  ],
+  "tag": null
+}
+{% endschema %}

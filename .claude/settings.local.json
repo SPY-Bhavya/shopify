@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\config/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\config/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\assets/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\config/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\config/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\layout/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\layout/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\locales/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\sections/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\snippets/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\templates/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\.claude/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\config/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\templates/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\assets/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\sections/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\config/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\config/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\layout/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\layout/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\templates/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\snippets/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\templates/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\templates/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\assets/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\assets/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\assets/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\assets/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\snippets/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\locales/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\sections/**)",
+      "Read(/D:\\AIB Innovations\\Shopify\\Eurus\\locales/**)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

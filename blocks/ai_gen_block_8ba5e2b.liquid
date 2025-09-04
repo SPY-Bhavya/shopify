@@ -1,0 +1,754 @@
+{% doc %}
+  @prompt
+    add the spin left side border in center side and some things add section of enter contact number and add button and button get click and spin is rotate and random spin then the spin content is no luck and add 10% discount and 15% discount and 25% discount this is discount spin and add spin section and no luck and then option is no thanks add and then the spin is used for discount claim, no these is not left side border attach spin not front of page, spin block colour is black and inside colour of spin is white and content is also black and white and only contant number block not email and number variant is indian number start is 91+ add
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-discount-spinner-{{ ai_gen_id }} {
+    position: fixed;
+    left: -350px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 400px;
+    background-color: #000000;
+    border-radius: 0 15px 15px 0;
+    box-shadow: 2px 0 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transition: left 0.3s ease;
+    padding: 20px;
+  }
+
+  .ai-discount-spinner-{{ ai_gen_id }}.open {
+    left: 0;
+  }
+
+  .ai-spinner-tab-{{ ai_gen_id }} {
+    position: absolute;
+    right: -50px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 100px;
+    background-color: #000000;
+    border-radius: 0 10px 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  .ai-spinner-content-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .ai-spinner-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_size }}px;
+    color: #ffffff;
+    margin: 0;
+    text-align: center;
+  }
+
+  .ai-spinner-subtitle-{{ ai_gen_id }} {
+    font-size: {{ block.settings.subtitle_size }}px;
+    color: #ffffff;
+    margin: 0;
+    text-align: center;
+  }
+
+  .ai-spinner-wheel-container-{{ ai_gen_id }} {
+    position: relative;
+    width: 200px;
+    height: 200px;
+  }
+
+  .ai-spinner-wheel-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    transition: transform 3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    border: 3px solid #000000;
+    background-color: #ffffff;
+  }
+
+  .ai-spinner-segment-{{ ai_gen_id }} {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    transform-origin: 100% 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 11px;
+    color: #000000;
+    text-align: center;
+    padding: 5px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border: 1px solid #000000;
+  }
+
+  .ai-spinner-segment-{{ ai_gen_id }}:nth-child(1) {
+    transform: rotate(0deg);
+  }
+
+  .ai-spinner-segment-{{ ai_gen_id }}:nth-child(2) {
+    transform: rotate(60deg);
+  }
+
+  .ai-spinner-segment-{{ ai_gen_id }}:nth-child(3) {
+    transform: rotate(120deg);
+  }
+
+  .ai-spinner-segment-{{ ai_gen_id }}:nth-child(4) {
+    transform: rotate(180deg);
+  }
+
+  .ai-spinner-segment-{{ ai_gen_id }}:nth-child(5) {
+    transform: rotate(240deg);
+  }
+
+  .ai-spinner-segment-{{ ai_gen_id }}:nth-child(6) {
+    transform: rotate(300deg);
+  }
+
+  .ai-spinner-pointer-{{ ai_gen_id }} {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 15px solid #000000;
+    z-index: 10;
+  }
+
+  .ai-spinner-center-{{ ai_gen_id }} {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    background-color: #000000;
+    border-radius: 50%;
+    z-index: 5;
+    border: 2px solid #ffffff;
+  }
+
+  .ai-contact-form-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .ai-phone-input-wrapper-{{ ai_gen_id }} {
+    display: flex;
+    border: 1px solid #ffffff;
+    border-radius: {{ block.settings.input_border_radius }}px;
+    overflow: hidden;
+  }
+
+  .ai-country-code-{{ ai_gen_id }} {
+    padding: 10px 12px;
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    font-size: 14px;
+    border-right: 1px solid #cccccc;
+  }
+
+  .ai-contact-input-{{ ai_gen_id }} {
+    flex: 1;
+    padding: 10px 12px;
+    border: none;
+    background-color: #ffffff;
+    color: #000000;
+    font-size: 14px;
+  }
+
+  .ai-contact-input-{{ ai_gen_id }}::placeholder {
+    color: #666666;
+  }
+
+  .ai-spin-button-{{ ai_gen_id }} {
+    padding: 12px 20px;
+    background-color: #ffffff;
+    color: #000000;
+    border: 2px solid #ffffff;
+    border-radius: {{ block.settings.button_border_radius }}px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .ai-spin-button-{{ ai_gen_id }}:hover {
+    background-color: #000000;
+    color: #ffffff;
+  }
+
+  .ai-spin-button-{{ ai_gen_id }}:disabled {
+    background-color: #cccccc;
+    color: #666666;
+    cursor: not-allowed;
+  }
+
+  .ai-result-modal-{{ ai_gen_id }} {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .ai-result-modal-{{ ai_gen_id }}.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .ai-result-content-{{ ai_gen_id }} {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 350px;
+    width: 90%;
+    border: 2px solid #000000;
+  }
+
+  .ai-result-title-{{ ai_gen_id }} {
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: #000000;
+  }
+
+  .ai-result-message-{{ ai_gen_id }} {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #000000;
+  }
+
+  .ai-result-buttons-{{ ai_gen_id }} {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .ai-claim-button-{{ ai_gen_id }}, .ai-no-thanks-button-{{ ai_gen_id }} {
+    padding: 10px 20px;
+    border: 2px solid #000000;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .ai-claim-button-{{ ai_gen_id }} {
+    background-color: #000000;
+    color: #ffffff;
+  }
+
+  .ai-claim-button-{{ ai_gen_id }}:hover {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  .ai-no-thanks-button-{{ ai_gen_id }} {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  .ai-no-thanks-button-{{ ai_gen_id }}:hover {
+    background-color: #000000;
+    color: #ffffff;
+  }
+
+  .ai-spinner-used-{{ ai_gen_id }} {
+    text-align: center;
+    padding: 15px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #000000;
+  }
+
+  .ai-spinner-used-message-{{ ai_gen_id }} {
+    font-size: 14px;
+    color: #000000;
+    margin: 0;
+  }
+
+  .ai-close-button-{{ ai_gen_id }} {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #ffffff;
+    opacity: 0.7;
+  }
+
+  .ai-close-button-{{ ai_gen_id }}:hover {
+    opacity: 1;
+  }
+
+  @media screen and (max-width: 768px) {
+    .ai-discount-spinner-{{ ai_gen_id }} {
+      width: 320px;
+      left: -270px;
+    }
+
+    .ai-spinner-wheel-container-{{ ai_gen_id }} {
+      width: 160px;
+      height: 160px;
+    }
+
+    .ai-spinner-segment-{{ ai_gen_id }} {
+      font-size: 9px;
+      padding: 3px;
+    }
+
+    .ai-result-content-{{ ai_gen_id }} {
+      padding: 20px 15px;
+    }
+
+    .ai-result-buttons-{{ ai_gen_id }} {
+      flex-direction: column;
+    }
+  }
+{% endstyle %}
+
+<discount-spinner-{{ ai_gen_id }}
+  class="ai-discount-spinner-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-spinner-tab-{{ ai_gen_id }}" id="ai-spinner-tab-{{ ai_gen_id }}">
+    {{ block.settings.tab_text }}
+  </div>
+
+  <button class="ai-close-button-{{ ai_gen_id }}" id="ai-close-btn-{{ ai_gen_id }}">×</button>
+
+  <div class="ai-spinner-content-{{ ai_gen_id }}">
+    {% if block.settings.title != blank %}
+      <h2 class="ai-spinner-title-{{ ai_gen_id }}">{{ block.settings.title }}</h2>
+    {% endif %}
+
+    {% if block.settings.subtitle != blank %}
+      <p class="ai-spinner-subtitle-{{ ai_gen_id }}">{{ block.settings.subtitle }}</p>
+    {% endif %}
+
+    <div class="ai-spinner-wheel-container-{{ ai_gen_id }}">
+      <div class="ai-spinner-pointer-{{ ai_gen_id }}"></div>
+      <div class="ai-spinner-wheel-{{ ai_gen_id }}" id="ai-wheel-{{ ai_gen_id }}">
+        <div class="ai-spinner-segment-{{ ai_gen_id }}">{{ block.settings.discount_1_text }}</div>
+        <div class="ai-spinner-segment-{{ ai_gen_id }}">{{ block.settings.no_luck_text }}</div>
+        <div class="ai-spinner-segment-{{ ai_gen_id }}">{{ block.settings.discount_2_text }}</div>
+        <div class="ai-spinner-segment-{{ ai_gen_id }}">{{ block.settings.discount_3_text }}</div>
+        <div class="ai-spinner-segment-{{ ai_gen_id }}">{{ block.settings.no_luck_text }}</div>
+        <div class="ai-spinner-segment-{{ ai_gen_id }}">{{ block.settings.discount_1_text }}</div>
+      </div>
+      <div class="ai-spinner-center-{{ ai_gen_id }}"></div>
+    </div>
+
+    <div class="ai-contact-form-{{ ai_gen_id }}" id="ai-contact-form-{{ ai_gen_id }}">
+      <div class="ai-phone-input-wrapper-{{ ai_gen_id }}">
+        <span class="ai-country-code-{{ ai_gen_id }}">+91</span>
+        <input
+          type="tel"
+          class="ai-contact-input-{{ ai_gen_id }}"
+          placeholder="{{ block.settings.phone_placeholder }}"
+          id="ai-phone-input-{{ ai_gen_id }}"
+          pattern="[0-9]{10}"
+          maxlength="10"
+          required
+        >
+      </div>
+      <button
+        type="button"
+        class="ai-spin-button-{{ ai_gen_id }}"
+        id="ai-spin-btn-{{ ai_gen_id }}"
+      >
+        {{ block.settings.button_text }}
+      </button>
+    </div>
+
+    <div class="ai-spinner-used-{{ ai_gen_id }}" id="ai-used-message-{{ ai_gen_id }}" style="display: none;">
+      <p class="ai-spinner-used-message-{{ ai_gen_id }}">{{ block.settings.already_used_message }}</p>
+    </div>
+  </div>
+
+  <div class="ai-result-modal-{{ ai_gen_id }}" id="ai-result-modal-{{ ai_gen_id }}">
+    <div class="ai-result-content-{{ ai_gen_id }}">
+      <h3 class="ai-result-title-{{ ai_gen_id }}" id="ai-result-title-{{ ai_gen_id }}"></h3>
+      <p class="ai-result-message-{{ ai_gen_id }}" id="ai-result-message-{{ ai_gen_id }}"></p>
+      <div class="ai-result-buttons-{{ ai_gen_id }}">
+        <button class="ai-claim-button-{{ ai_gen_id }}" id="ai-claim-btn-{{ ai_gen_id }}" style="display: none;">
+          {{ block.settings.claim_button_text }}
+        </button>
+        <button class="ai-no-thanks-button-{{ ai_gen_id }}" id="ai-no-thanks-btn-{{ ai_gen_id }}">
+          {{ block.settings.no_thanks_text }}
+        </button>
+      </div>
+    </div>
+  </div>
+</discount-spinner-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class DiscountSpinner{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.hasSpun = false;
+        this.isOpen = false;
+        this.segments = [
+          { type: 'discount', value: '{{ block.settings.discount_1_text }}', discount: '{{ block.settings.discount_1_value }}' },
+          { type: 'no_luck', value: '{{ block.settings.no_luck_text }}' },
+          { type: 'discount', value: '{{ block.settings.discount_2_text }}', discount: '{{ block.settings.discount_2_value }}' },
+          { type: 'discount', value: '{{ block.settings.discount_3_text }}', discount: '{{ block.settings.discount_3_value }}' },
+          { type: 'no_luck', value: '{{ block.settings.no_luck_text }}' },
+          { type: 'discount', value: '{{ block.settings.discount_1_text }}', discount: '{{ block.settings.discount_1_value }}' }
+        ];
+      }
+
+      connectedCallback() {
+        this.wheel = this.querySelector('#ai-wheel-{{ ai_gen_id }}');
+        this.spinBtn = this.querySelector('#ai-spin-btn-{{ ai_gen_id }}');
+        this.phoneInput = this.querySelector('#ai-phone-input-{{ ai_gen_id }}');
+        this.modal = this.querySelector('#ai-result-modal-{{ ai_gen_id }}');
+        this.resultTitle = this.querySelector('#ai-result-title-{{ ai_gen_id }}');
+        this.resultMessage = this.querySelector('#ai-result-message-{{ ai_gen_id }}');
+        this.claimBtn = this.querySelector('#ai-claim-btn-{{ ai_gen_id }}');
+        this.noThanksBtn = this.querySelector('#ai-no-thanks-btn-{{ ai_gen_id }}');
+        this.contactForm = this.querySelector('#ai-contact-form-{{ ai_gen_id }}');
+        this.usedMessage = this.querySelector('#ai-used-message-{{ ai_gen_id }}');
+        this.tab = this.querySelector('#ai-spinner-tab-{{ ai_gen_id }}');
+        this.closeBtn = this.querySelector('#ai-close-btn-{{ ai_gen_id }}');
+
+        this.checkIfUsed();
+        this.setupEventListeners();
+        this.showAfterDelay();
+      }
+
+      showAfterDelay() {
+        setTimeout(() => {
+          this.openSpinner();
+        }, {{ block.settings.show_delay | times: 1000 }});
+      }
+
+      checkIfUsed() {
+        const hasUsedSpinner = localStorage.getItem('ai-spinner-used-{{ ai_gen_id }}');
+        if (hasUsedSpinner) {
+          this.hasSpun = true;
+          this.contactForm.style.display = 'none';
+          this.usedMessage.style.display = 'block';
+        }
+      }
+
+      setupEventListeners() {
+        this.tab.addEventListener('click', () => this.toggleSpinner());
+        this.closeBtn.addEventListener('click', () => this.closeSpinner());
+        this.spinBtn.addEventListener('click', () => this.handleSpin());
+        this.noThanksBtn.addEventListener('click', () => this.closeModal());
+        this.claimBtn.addEventListener('click', () => this.claimDiscount());
+        
+        this.phoneInput.addEventListener('input', (e) => {
+          e.target.value = e.target.value.replace(/[^0-9]/g, '');
+          if (e.target.value.length > 10) {
+            e.target.value = e.target.value.slice(0, 10);
+          }
+        });
+        
+        this.modal.addEventListener('click', (e) => {
+          if (e.target === this.modal) {
+            this.closeModal();
+          }
+        });
+      }
+
+      toggleSpinner() {
+        if (this.isOpen) {
+          this.closeSpinner();
+        } else {
+          this.openSpinner();
+        }
+      }
+
+      openSpinner() {
+        this.classList.add('open');
+        this.isOpen = true;
+      }
+
+      closeSpinner() {
+        this.classList.remove('open');
+        this.isOpen = false;
+      }
+
+      validateInputs() {
+        const phone = this.phoneInput.value.trim();
+        
+        if (!phone || phone.length !== 10) {
+          alert('Please enter a valid 10-digit phone number');
+          return false;
+        }
+        
+        if (!/^[6-9]\d{9}$/.test(phone)) {
+          alert('Please enter a valid Indian mobile number starting with 6, 7, 8, or 9');
+          return false;
+        }
+        
+        return true;
+      }
+
+      handleSpin() {
+        if (this.hasSpun || !this.validateInputs()) {
+          return;
+        }
+
+        this.spinBtn.disabled = true;
+        this.spinBtn.textContent = 'Spinning...';
+
+        const randomRotation = Math.floor(Math.random() * 360) + 1440;
+        this.wheel.style.transform = `rotate(${randomRotation}deg)`;
+
+        setTimeout(() => {
+          const finalRotation = randomRotation % 360;
+          const segmentAngle = 60;
+          const segmentIndex = Math.floor((360 - finalRotation + segmentAngle / 2) / segmentAngle) % 6;
+          const result = this.segments[segmentIndex];
+
+          this.showResult(result);
+          this.hasSpun = true;
+          localStorage.setItem('ai-spinner-used-{{ ai_gen_id }}', 'true');
+        }, 3000);
+      }
+
+      showResult(result) {
+        if (result.type === 'discount') {
+          this.resultTitle.textContent = 'Congratulations!';
+          this.resultMessage.textContent = `You won ${result.value}! Use this discount on your next purchase.`;
+          this.claimBtn.style.display = 'inline-block';
+          this.claimBtn.dataset.discount = result.discount;
+        } else {
+          this.resultTitle.textContent = 'Better luck next time!';
+          this.resultMessage.textContent = 'No discount this time, but thanks for trying!';
+          this.claimBtn.style.display = 'none';
+        }
+
+        this.modal.classList.add('active');
+      }
+
+      claimDiscount() {
+        const discountCode = this.claimBtn.dataset.discount;
+        if (discountCode && window.Shopify && window.Shopify.routes) {
+          const discountUrl = `${window.Shopify.routes.root}discount/${discountCode}`;
+          window.location.href = discountUrl;
+        } else {
+          alert(`Your discount code is: ${discountCode}`);
+          this.closeModal();
+        }
+      }
+
+      closeModal() {
+        this.modal.classList.remove('active');
+        this.contactForm.style.display = 'none';
+        this.usedMessage.style.display = 'block';
+      }
+    }
+
+    customElements.define('discount-spinner-{{ ai_gen_id }}', DiscountSpinner{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Discount spinner sidebar",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Spin to Win!"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Enter your phone number and spin for a discount!"
+    },
+    {
+      "type": "text",
+      "id": "tab_text",
+      "label": "Tab text",
+      "default": "SPIN"
+    },
+    {
+      "type": "text",
+      "id": "phone_placeholder",
+      "label": "Phone placeholder",
+      "default": "Enter 10-digit mobile number"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Spin button text",
+      "default": "Spin Now!"
+    },
+    {
+      "type": "range",
+      "id": "show_delay",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "s",
+      "label": "Show delay",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Spinner segments"
+    },
+    {
+      "type": "text",
+      "id": "discount_1_text",
+      "label": "10% discount text",
+      "default": "10% OFF"
+    },
+    {
+      "type": "text",
+      "id": "discount_1_value",
+      "label": "10% discount code",
+      "default": "SPIN10"
+    },
+    {
+      "type": "text",
+      "id": "discount_2_text",
+      "label": "15% discount text",
+      "default": "15% OFF"
+    },
+    {
+      "type": "text",
+      "id": "discount_2_value",
+      "label": "15% discount code",
+      "default": "SPIN15"
+    },
+    {
+      "type": "text",
+      "id": "discount_3_text",
+      "label": "25% discount text",
+      "default": "25% OFF"
+    },
+    {
+      "type": "text",
+      "id": "discount_3_value",
+      "label": "25% discount code",
+      "default": "SPIN25"
+    },
+    {
+      "type": "text",
+      "id": "no_luck_text",
+      "label": "No luck text",
+      "default": "No Luck"
+    },
+    {
+      "type": "header",
+      "content": "Result modal"
+    },
+    {
+      "type": "text",
+      "id": "claim_button_text",
+      "label": "Claim button text",
+      "default": "Claim Discount"
+    },
+    {
+      "type": "text",
+      "id": "no_thanks_text",
+      "label": "No thanks button text",
+      "default": "No Thanks"
+    },
+    {
+      "type": "text",
+      "id": "already_used_message",
+      "label": "Already used message",
+      "default": "You have already used the spinner. Thank you for participating!"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Title size",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "input_border_radius",
+      "min": 0,
+      "max": 15,
+      "step": 1,
+      "unit": "px",
+      "label": "Input border radius",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 15,
+      "step": 1,
+      "unit": "px",
+      "label": "Button border radius",
+      "default": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "Discount spinner sidebar"
+    }
+  ]
+}
+{% endschema %}

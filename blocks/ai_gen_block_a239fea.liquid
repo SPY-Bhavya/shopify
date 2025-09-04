@@ -1,0 +1,402 @@
+{% doc %}
+  @prompt
+    add these section two  block one is image and second is video and both are set in column image is right side and video is left side, swipe the block video block is right and image is left, VIDEO is not play after adding please fix it, video frame and size is equal to image frame and size both are same level
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-media-columns-{{ ai_gen_id }} {
+    display: flex;
+    align-items: stretch;
+    gap: {{ block.settings.column_gap }}px;
+    padding: {{ block.settings.section_padding }}px 0;
+    max-width: 100%;
+  }
+
+  .ai-media-columns__image-{{ ai_gen_id }},
+  .ai-media-columns__video-{{ ai_gen_id }} {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ai-media-columns__image-{{ ai_gen_id }} {
+    order: 1;
+  }
+
+  .ai-media-columns__video-{{ ai_gen_id }} {
+    order: 2;
+  }
+
+  .ai-media-columns__video-wrapper-{{ ai_gen_id }},
+  .ai-media-columns__image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: {{ block.settings.media_border_radius }}px;
+    overflow: hidden;
+    background-color: #f4f4f4;
+    aspect-ratio: {{ block.settings.aspect_ratio }};
+  }
+
+  .ai-media-columns__video-placeholder-{{ ai_gen_id }},
+  .ai-media-columns__image-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f4f4f4;
+    position: relative;
+  }
+
+  .ai-media-columns__video-placeholder-{{ ai_gen_id }} svg {
+    width: 80px;
+    height: 80px;
+    color: #999;
+  }
+
+  .ai-media-columns__image-placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    max-width: 200px;
+    max-height: 200px;
+    color: #ccc;
+  }
+
+  .ai-media-columns__empty-state-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 16px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 4px;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .ai-media-columns__video-element-{{ ai_gen_id }},
+  .ai-media-columns__image-element-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: {{ block.settings.media_border_radius }}px;
+    display: block;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-media-columns-{{ ai_gen_id }} {
+      flex-direction: column;
+      gap: {{ block.settings.mobile_gap }}px;
+    }
+
+    .ai-media-columns__image-{{ ai_gen_id }} {
+      order: {{ block.settings.mobile_image_order }};
+    }
+
+    .ai-media-columns__video-{{ ai_gen_id }} {
+      order: {{ block.settings.mobile_video_order }};
+    }
+
+    .ai-media-columns__video-wrapper-{{ ai_gen_id }},
+    .ai-media-columns__image-wrapper-{{ ai_gen_id }} {
+      aspect-ratio: {{ block.settings.mobile_aspect_ratio }};
+    }
+  }
+{% endstyle %}
+
+<media-columns-{{ ai_gen_id }}
+  class="ai-media-columns-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-media-columns__image-{{ ai_gen_id }}">
+    <div class="ai-media-columns__image-wrapper-{{ ai_gen_id }}">
+      {% if block.settings.image %}
+        <img
+          src="{{ block.settings.image | image_url: width: 800 }}"
+          alt="{{ block.settings.image.alt | escape }}"
+          class="ai-media-columns__image-element-{{ ai_gen_id }}"
+          loading="lazy"
+          width="{{ block.settings.image.width }}"
+          height="{{ block.settings.image.height }}"
+        >
+      {% else %}
+        <div class="ai-media-columns__image-placeholder-{{ ai_gen_id }}">
+          {{ 'image' | placeholder_svg_tag }}
+          <div class="ai-media-columns__empty-state-{{ ai_gen_id }}">
+            Add an image
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="ai-media-columns__video-{{ ai_gen_id }}">
+    <div class="ai-media-columns__video-wrapper-{{ ai_gen_id }}">
+      {% if block.settings.video %}
+        {% if block.settings.video.sources %}
+          <video
+            class="ai-media-columns__video-element-{{ ai_gen_id }}"
+            {% if block.settings.autoplay %}autoplay{% endif %}
+            {% if block.settings.loop %}loop{% endif %}
+            {% if block.settings.muted %}muted{% endif %}
+            {% if block.settings.controls %}controls{% endif %}
+            playsinline
+            preload="metadata"
+            data-video-id="{{ ai_gen_id }}"
+          >
+            {% for source in block.settings.video.sources %}
+              <source src="{{ source.url }}" type="{{ source.mime_type }}">
+            {% endfor %}
+            Your browser does not support the video tag.
+          </video>
+        {% endif %}
+      {% else %}
+        <div class="ai-media-columns__video-placeholder-{{ ai_gen_id }}">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <div class="ai-media-columns__empty-state-{{ ai_gen_id }}">
+            Add a video
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</media-columns-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class MediaColumns{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.initializeVideo();
+      }
+
+      initializeVideo() {
+        const video = this.querySelector('.ai-media-columns__video-element-{{ ai_gen_id }}');
+        
+        if (video) {
+          video.addEventListener('loadeddata', () => {
+            video.style.opacity = '1';
+          });
+
+          video.addEventListener('error', (e) => {
+            console.warn('Video failed to load:', e);
+          });
+
+          if (video.readyState >= 3) {
+            video.style.opacity = '1';
+          }
+
+          {% if block.settings.autoplay %}
+            const playVideo = () => {
+              video.play().catch(error => {
+                console.warn('Autoplay failed:', error);
+              });
+            };
+
+            if (video.readyState >= 3) {
+              playVideo();
+            } else {
+              video.addEventListener('loadeddata', playVideo, { once: true });
+            }
+          {% endif %}
+        }
+      }
+    }
+
+    customElements.define('media-columns-{{ ai_gen_id }}', MediaColumns{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Media columns",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video"
+    },
+    {
+      "type": "header",
+      "content": "Video settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay video",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Loop video",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "muted",
+      "label": "Mute video",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "controls",
+      "label": "Show video controls",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Aspect ratio",
+      "options": [
+        {
+          "value": "16/9",
+          "label": "16:9"
+        },
+        {
+          "value": "4/3",
+          "label": "4:3"
+        },
+        {
+          "value": "1/1",
+          "label": "Square"
+        },
+        {
+          "value": "3/4",
+          "label": "3:4"
+        }
+      ],
+      "default": "16/9"
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Column gap",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Section padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "media_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Media border radius",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Mobile layout"
+    },
+    {
+      "type": "select",
+      "id": "mobile_aspect_ratio",
+      "label": "Mobile aspect ratio",
+      "options": [
+        {
+          "value": "16/9",
+          "label": "16:9"
+        },
+        {
+          "value": "4/3",
+          "label": "4:3"
+        },
+        {
+          "value": "1/1",
+          "label": "Square"
+        },
+        {
+          "value": "3/4",
+          "label": "3:4"
+        }
+      ],
+      "default": "4/3"
+    },
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile gap",
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "mobile_image_order",
+      "label": "Image order on mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "First"
+        },
+        {
+          "value": "2",
+          "label": "Second"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "mobile_video_order",
+      "label": "Video order on mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "First"
+        },
+        {
+          "value": "2",
+          "label": "Second"
+        }
+      ],
+      "default": "2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Media columns"
+    }
+  ]
+}
+{% endschema %}
